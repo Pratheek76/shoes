@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blue Ribbons | Shoe Brand</title>
+
+    <!-- ✅ All CSS is inside this <style> tag -->
+    <style>
+        /* ============== BASE ============== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #0052cc;
+            --primary-dark: #00358f;
+            --accent: #00b4d8;
+            --bg: #f4f6fb;
+            --text: #222;
+            --muted: #6b7280;
+            --white: #ffffff;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 4px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 32px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn.primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--white);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid #d0d7e2;
+            color: var(--primary);
+        }
+
+        .btn.full {
+            width: 100%;
+        }
+
+        /* ============== NAVBAR ============== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 8%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .logo-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 0.8rem;
+        }
+
+        .logo-text {
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.9rem;
+        }
+
+        /* ============== HERO ============== */
+        .hero {
+            padding: 80px 8% 60px;
+            display: grid;
+            grid-template-columns: 1.6fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-left h1 span {
+            color: var(--primary);
+        }
+
+        .hero-left p {
+            color: var(--muted);
+            max-width: 540px;
+            margin-bottom: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tags span {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background-color: #e0ebff;
+            color: var(--primary-dark);
+            font-size: 0.8rem;
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-card {
+            position: relative;
+            background: radial-gradient(circle at top left, #e3f2ff, #ffffff);
+            border-radius: var(--radius-lg);
+            padding: 26px 24px;
+            box-shadow: var(--shadow-soft);
+            max-width: 360px;
+            min-height: 230px;
+            overflow: hidden;
+        }
+
+        .hero-shoe-shape {
+            position: absolute;
+            width: 200px;
+            height: 80px;
+            border-radius: 80px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+            top: 50px;
+            right: -40px;
+            transform: rotate(-18deg);
+            opacity: 0.9;
+        }
+
+        .hero-card h2,
+        .hero-card p {
+            position: relative;
+        }
+
+        /* ============== ABOUT ============== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .about-grid h3 {
+            margin-bottom: 6px;
+        }
+
+        .check-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .check-list li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 6px;
+            color: var(--muted);
+        }
+
+        .check-list li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* ============== PRODUCTS ============== */
+        .products-section {
+            background-color: #eaf0ff;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+        }
+
+        /* Each product box (square-like) */
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+        }
+
+        /* Hover effect on product (lift + glow + border) */
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(0, 82, 204, 0.25);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #cfe4ff, #f5f7ff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Extra highlight overlay on hover */
+        .product-card:hover .product-image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(0, 180, 216, 0.25), transparent);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .product-name {
+            font-size: 1rem;
+            font-weight: 700;
+            transition: color 0.2s ease, letter-spacing 0.2s ease;
+        }
+
+        /* Product name hover effect */
+        .product-card:hover .product-name {
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .product-desc {
+            font-size: 0.87rem;
+            color: var(--muted);
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.95rem;
+        }
+
+        .product-note {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* ============== CONTACT ============== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #d0d7e2;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        /* ============== FOOTER ============== */
+        .footer {
+            background: #071322;
+            color: #cbd5f5;
+            text-align: center;
+            padding: 18px 8%;
+            font-size: 0.85rem;
+            margin-top: 40px;
+        }
+
+        /* ============== RESPONSIVE ============== */
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 100px;
+            }
+            .hero-right {
+                order: -1;
+            }
+            .nav-links {
+                display: none; /* Simple mobile nav (no JS) */
+            }
+        }
+
+        @media (max-width: 700px) {
+            .section {
+                padding: 60px 6%;
+            }
+            .navbar {
+                padding-inline: 6%;
+            }
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-left h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-mark">BR</span>
+            <span class="logo-text">Blue Ribbons</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="#products" class="nav-btn">Shop Now</a>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section id="home" class="hero">
+        <div class="hero-left">
+            <h1>Step into Comfort with <span>Blue Ribbons</span></h1>
+            <p>
+                A dedicated shoe brand focused on comfort, performance and style.
+                From running to casual wear, Blue Ribbons keeps your steps light.
+            </p>
+            <div class="hero-actions">
+                <a href="#products" class="btn primary">View Products</a>
+                <a href="#about" class="btn secondary">Know More</a>
+            </div>
+            <div class="hero-tags">
+                <span>Lightweight</span>
+                <span>Durable</span>
+                <span>Everyday Comfort</span>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-card">
+                <div class="hero-shoe-shape"></div>
+                <h2>Blue Ribbons Runner Pro</h2>
+                <p>Engineered cushioning & breathable upper for long runs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="section about">
+        <h2 class="section-title">About Blue Ribbons</h2>
+        <p class="section-subtitle">
+            A modern shoe brand focused on performance, comfort and minimal style.
+        </p>
+        <div class="about-grid">
+            <div>
+                <h3>Our Brand</h3>
+                <p>
+                    Blue Ribbons (Blue Ribbions) is a dedicated shoe brand that designs
+                    footwear for real, everyday use. Whether you are a runner, a student,
+                    a working professional or a gym enthusiast, our shoes are crafted
+                    to support your daily steps.
+                </p>
+            </div>
+            <div>
+                <h3>What We Offer</h3>
+                <ul class="check-list">
+                    <li>Ergonomic designs tested for all-day comfort.</li>
+                    <li>High-quality materials with durable outsoles.</li>
+                    <li>Modern minimal style suitable for any outfit.</li>
+                    <li>Focus on value for money and long-term use.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section id="products" class="section products-section">
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-subtitle">
+            Explore our featured footwear from the Blue Ribbons collection.
+        </p>
+
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <article class="product-card">
+                <div class="product-image" role="img" aria-label="Runner Pro X shoe"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Runner Pro X</h3>
+                    <p class="product-desc">Lightweight running shoes with cushioned sole.</p>
+                    <p class="product-price">₹3,499</p>
+                </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="product-card">
+                <div class="product-image" role="img" aria-label="Urban Walk shoe"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Urban Walk</h3>
+                    <p class="product-desc">Casual shoes for daily comfort and style.</p>
+                    <p class="product-price">₹2,199</p>
+                </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="product-card">
+                <div class="product-image" role="img" aria-label="SportX Grip shoe"></div>
+                <div class="product-info">
+                    <h3 class="product-name">SportX Grip</h3>
+                    <p class="product-desc">Extra grip and support for training & gym.</p>
+                    <p class="product-price">₹3,899</p>
+                </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="product-card">
+                <div class="product-image" role="img" aria-label="Street Flex shoe"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Street Flex</h3>
+                    <p class="product-desc">Flexible sole for long walks in the city.</p>
+                    <p class="product-price">₹2,799</p>
+                </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article class="product-card">
+                <div class="product-image" role="img" aria-label="Office Classic shoe"></div>
+                <div class="product-info">
+                    <h3 class="product-name">Office Classic</h3>
+                    <p class="product-desc">Minimal formal shoes for office and meetings.</p>
+                    <p class="product-price">₹2,999</p>
+                </div>
+            </article>
+
+            <!-- Product 6 -->
+            <article class="product-card">
+                <div class="product-image" role="img" aria-label="All Day Runner shoe"></div>
+                <div class="product-info">
+                    <h3 class="product-name">All Day Runner</h3>
+                    <p class="product-desc">Perfect balance of running and daily wear.</p>
+                    <p class="product-price">₹3,299</p>
+                </div>
+            </article>
+        </div>
+        <p class="product-note">
+            * All products are part of the official Blue Ribbons shoe brand collection.
+        </p>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="section contact-section">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">
+            Reach out for queries, bulk orders or dealership opportunities.
+        </p>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Blue Ribbons Brand</h3>
+                <p><strong>Email:</strong> support@blueribbons.com</p>
+                <p><strong>Phone:</strong> +91-98765-43210</p>
+                <p><strong>Location:</strong> Bengaluru, India</p>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required />
+                <input type="email" placeholder="Your Email" required />
+                <textarea rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn primary full">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <p>© 2025 Blue Ribbons Shoe Brand. All rights reserved.</p>
+    </footer>
+</body>
+</html>
